@@ -1,4 +1,4 @@
-FROM node:22-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /src
 
 COPY backend/package.json backend/package-lock.json backend/
@@ -10,7 +10,7 @@ COPY backend backend
 COPY frontend frontend
 RUN npm run build --prefix backend && npm run build --prefix frontend
 
-FROM node:22-alpine
+FROM node:26-alpine
 WORKDIR /app/backend
 
 COPY backend/package.json backend/package-lock.json ./
